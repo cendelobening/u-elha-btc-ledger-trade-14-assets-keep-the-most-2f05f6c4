@@ -55,6 +55,18 @@ exponential moving averages of the close: a fast EMA of 24 candles
   same candles always produce the same decisions, so the two graded
   runs agree on every line.
 
+## Exact bookkeeping
+
+The bot mirrors the replay's ledger in integers: BTC balance in pBTC,
+each position's quantity in 10^-12 units, every position marked at its
+latest close. So it always knows its total holdings E and its
+spendable BTC. A buy is sized to what the balance can actually afford
+after the buys already decided this step, and is skipped when the
+affordable size drops below the 20% minimum — a buy the replay would
+reject is never sent, and the bot never believes it holds a position
+whose buy was rejected. On the practice window this cuts rejected
+orders from 8 to 0 with the same 6 filled trades and the same score.
+
 ## Practice-window result
 
 On the kit's practice window (2026-12-01–04, 288 steps) the bot
